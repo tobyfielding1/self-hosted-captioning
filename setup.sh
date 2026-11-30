@@ -535,7 +535,8 @@ background() {
   done
 }
 # The optional Google services are asked here, before the deploy starts, because that work runs in the background.
-# Enter keeps the current choice. Prices are not read here: the homepage can show today's Google prices.
+# Enter keeps the current choice. Prices are not read here: the homepage has today's figures.
+# The notes keep the old explanation of what each option does, without the amounts.
 # Stop the previous spinner first. It redraws the current line and would hide this question.
 spin_stop
 
@@ -545,6 +546,10 @@ link "$APP_URL"
 # Google Translate. An install from before this question has no GOOGLE_TRANSLATE and was always on.
 GOOGLE_TRANSLATE="$(env_value GOOGLE_TRANSLATE)"
 if [ -z "$GOOGLE_TRANSLATE" ] && [ -n "$(env_value SPEAKER_TOKEN)" ]; then GOOGLE_TRANSLATE=1; fi
+note "Google Translate adds the languages Soniox doesn't translate, shown after each pause."
+note "Google counts the characters translated. The first 500,000 each month are free."
+note "Anyone else reading that same language adds nothing."
+note "It runs only while someone in the audience is reading it, and the sound desk is recording."
 if [ "$GOOGLE_TRANSLATE" = "1" ]; then
   note "Google Translate is on."
   read -rp "   Leave Google Translate on? [Y/n] " answer
@@ -565,6 +570,10 @@ fi
 
 SPOKEN="$(env_value SPOKEN)"
 REMOVE_SPOKEN=""
+note "Spoken captions: phones read the translation aloud with a Google Chirp 3 HD voice."
+note "Google counts the characters spoken each month, with a free monthly allowance."
+note "Anyone else listening to that same language hears the same stream, so they add nothing."
+note "It is spoken only while someone in the audience has sound on, and the sound desk is recording."
 if [ "$SPOKEN" = "1" ]; then
   note "Spoken captions are on."
   read -rp "   Leave spoken captions on? [Y/n] " answer
