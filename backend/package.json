@@ -14,10 +14,10 @@
     "start": "node boot.mjs"
   },
   "dependencies": {
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.10",
+    "@types/node": "^26.6.11",
     "@types/ws": "^8.18.1",
     "esbuild": "^0.28.2",
     "tsx": "^4.20.0",
